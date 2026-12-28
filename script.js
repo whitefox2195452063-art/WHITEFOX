@@ -213,3 +213,38 @@ productGrid.addEventListener('click', (e) => {
 document.querySelector('#qv-close').addEventListener('click', () => quickView.close());
 document.querySelector('#qv-add').addEventListener('click', () => { if (quickViewId) addToCart(quickViewId); quickView.close(); });
 quickView.addEventListener('click', (e) => { if (e.target === quickView) quickView.close(); });
+
+const zhMap = {
+  'New':'新品','Men':'男士','Women':'女士','Accessories':'配件','Journal':'故事','Cart':'购物车',
+  'Move with confidence':'自信出行','Built for motion. Styled for everyday life.':'为运动而生，为日常而型。',
+  'Discover premium essentials for training, travel, and everything in between.':'探索训练、旅行与日常所需的高品质单品。',
+  'Shop collection':'选购系列','Our story':'我们的故事','happy customers':'满意顾客','average rating':'平均评分','dispatch time':'发货时间',
+  'Best seller':'热卖','Free shipping':'免运费','on orders over $120':'订单满 $120','Easy returns':'轻松退货','within 30 days':'30 天内',
+  'Secure checkout':'安全结账','with encrypted payment':'加密支付','Curated picks':'精选推荐','Featured essentials':'精选单品',
+  'All':'全部','Why ShotoShop':'为什么选 ShotoShop','Thoughtful design for real routines.':'为真实日常而设计。',
+  'We design everyday products with premium comfort, durable materials, and a minimalist style that moves with you through work, training, and travel.':'我们以舒适、耐用与极简风格，陪你走过工作、训练与旅行。',
+  'Explore more':'探索更多','Signature fabric':'招牌面料','Adaptive knit':'自适应针织','Breathable and flexible for all-day comfort.':'透气灵活，全天舒适。',
+  'Member perk':'会员福利','10% off first order':'首单九折','Join the community and save on new arrivals.':'加入社区，新品立享优惠。',
+  'Your bag':'购物袋','Your cart is empty.':'购物车是空的。','Subtotal':'小计','Checkout':'结账',
+  'Shipping':'配送','Returns':'退货','Support':'支持','Add':'加入','New drop':'新品','Remove':'移除',
+  'Add to bag':'加入购物袋','Premium comfort, durable materials, and a minimalist style made for work, training, and travel.':'舒适、耐用、极简，为工作、训练与旅行而作。',
+  'No products match your search.':'没有符合搜索的商品。','Demo storefront — checkout is not connected yet.':'演示商店——尚未接入支付。'
+};
+let lang = localStorage.getItem('shotoshop-lang') || 'en';
+function applyLang() {
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+  document.querySelector('#lang-btn').textContent = lang === 'zh' ? 'EN' : '中文';
+  document.querySelectorAll('body *:not(script):not(style)').forEach(el => {
+    if (el.children.length) return;
+    const original = el.dataset.enText || el.textContent.trim();
+    if (zhMap[original]) { el.dataset.enText = original; el.textContent = lang === 'zh' ? zhMap[original] : original; }
+  });
+  const input = document.querySelector('#search-input');
+  if (input) input.placeholder = lang === 'zh' ? '搜索商品…' : 'Search products…';
+}
+document.querySelector('#lang-btn').addEventListener('click', () => {
+  lang = lang === 'zh' ? 'en' : 'zh';
+  localStorage.setItem('shotoshop-lang', lang);
+  renderProducts(); updateCart(); applyLang();
+});
+applyLang();

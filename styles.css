@@ -706,3 +706,11 @@ p,span,a,button{color:inherit}
 body{padding-bottom:120px}
 .cart-panel{z-index:90}
 dialog{z-index:100}
+
+/* center-bar-v6 */
+.floating-cart{left:50%;right:auto;transform:translateX(-50%);flex-direction:row;bottom:18px;background:#17202b;border-radius:999px;padding:6px;gap:6px;box-shadow:0 14px 34px rgba(0,0,0,.30);width:min(92vw,430px)}
+.floating-cart button{flex:1;box-shadow:none;padding:13px 10px}
+#fab-cart{background:transparent;color:#fff}
+#fab-checkout{background:#2563eb;color:#fff}
+.toast{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%) scale(.96);opacity:0;visibility:hidden;pointer-events:none;background:#17202b;font-size:17px;padding:16px 24px;z-index:120;transition:opacity .2s,transform .2s,visibility .2s}
+.toast.show{transform:translate(-50%,-50%) scale(1);opacity:1;visibility:visible}

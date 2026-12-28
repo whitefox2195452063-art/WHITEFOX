@@ -1,0 +1,1 @@
+# ShotoShop\n\nStatic storefront built with Vite.\n\n## Run locally\n\n```bash\npnpm install\npnpm dev\n```\n\n## Build\n\n```bash\npnpm build\n```\n

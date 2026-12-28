@@ -72,7 +72,13 @@ const subtotalEl = document.querySelector('#subtotal');
 const filterButtons = document.querySelectorAll('.filter');
 
 let currentFilter = 'all';
-const cart = [];
+let searchTerm = '';
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('shotoshop-cart') || '[]').filter(i => products.some(p => p.id === i.id)); } catch { cart = []; }
+const cartPanel = document.querySelector('#cart-panel');
+const cartBtn = document.querySelector('#cart-btn');
+const searchBar = document.querySelector('#search-bar');
+const searchInput = document.querySelector('#search-input');
 
 function formatPrice(value) {
   return new Intl.NumberFormat('en-US', {
@@ -82,9 +88,9 @@ function formatPrice(value) {
 }
 
 function renderProducts() {
-  const items = currentFilter === 'all'
-    ? products
-    : products.filter((product) => product.category === currentFilter);
+  const items = products.filter((product) =>
+    (currentFilter === 'all' || product.category === currentFilter) &&
+    product.name.toLowerCase().includes(searchTerm));
 
   productGrid.innerHTML = items
     .map(
@@ -105,9 +111,11 @@ function renderProducts() {
         </article>
       `
     )
-    .join('');
+    .join('') || '<p class="empty-state">No products match your search.</p>';
 }
 
+function saveCart(){ localStorage.setItem('shotoshop-cart', JSON.stringify(cart)); }
+function setCartOpen(open){ cartPanel.hidden=!open; cartBtn.setAttribute('aria-expanded', String(open)); }
 function updateCart() {
   if (!cart.length) {
     cartItems.innerHTML = '<p class="empty-state">Your cart is empty.</p>';
@@ -116,8 +124,8 @@ function updateCart() {
     return;
   }
 
-  const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
-  cartCount.textContent = String(cart.length);
+  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  cartCount.textContent = String(cart.reduce((n,i)=>n+i.qty,0));
   subtotalEl.textContent = formatPrice(subtotal);
 
   cartItems.innerHTML = cart
@@ -127,9 +135,9 @@ function updateCart() {
           <div class="cart-thumb" style="background: ${item.color};"></div>
           <div>
             <h4>${item.name}</h4>
-            <p>1 item</p>
+            <p><button class="qty-btn" data-dec="${item.id}" aria-label="Decrease quantity">−</button> ${item.qty} <button class="qty-btn" data-inc="${item.id}" aria-label="Increase quantity">+</button> <button class="remove-btn" data-remove="${item.id}">Remove</button></p>
           </div>
-          <strong>${formatPrice(item.price)}</strong>
+          <strong>${formatPrice(item.price * item.qty)}</strong>
         </div>
       `
     )
@@ -139,8 +147,9 @@ function updateCart() {
 function addToCart(id) {
   const product = products.find((item) => item.id === Number(id));
   if (!product) return;
-  cart.push(product);
-  updateCart();
+  const existing = cart.find((item) => item.id === product.id);
+  if (existing) existing.qty += 1; else cart.push({ ...product, qty: 1 });
+  saveCart(); updateCart(); setCartOpen(true);
 }
 
 filterButtons.forEach((button) => {
@@ -157,5 +166,34 @@ productGrid.addEventListener('click', (event) => {
   addToCart(addButton.dataset.id);
 });
 
+cart.forEach(i => { i.qty = i.qty || 1; });
 renderProducts();
 updateCart();
+
+cartBtn.addEventListener('click', () => setCartOpen(cartPanel.hidden));
+document.querySelector('#close-cart').addEventListener('click', () => setCartOpen(false));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setCartOpen(false); });
+cartItems.addEventListener('click', (e) => {
+  const inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]'), rem = e.target.closest('[data-remove]');
+  const id = Number((inc||dec||rem)?.dataset.inc || (inc||dec||rem)?.dataset.dec || (inc||dec||rem)?.dataset.remove);
+  if (!id) return;
+  const item = cart.find(i => i.id === id);
+  if (inc && item) item.qty += 1;
+  if (dec && item) item.qty -= 1;
+  if (rem || (item && item.qty < 1)) cart = cart.filter(i => i.id !== id);
+  saveCart(); updateCart();
+});
+document.querySelector('#checkout-btn').addEventListener('click', () => {
+  document.querySelector('#checkout-note').textContent = cart.length ? 'Demo storefront — checkout is not connected yet.' : 'Your cart is empty.';
+});
+document.querySelector('#search-btn').addEventListener('click', (e) => {
+  searchBar.hidden = !searchBar.hidden;
+  e.currentTarget.setAttribute('aria-expanded', String(!searchBar.hidden));
+  if (!searchBar.hidden) searchInput.focus();
+});
+searchInput.addEventListener('input', () => { searchTerm = searchInput.value.trim().toLowerCase(); renderProducts(); });
+document.querySelectorAll('[data-nav-filter]').forEach(link => link.addEventListener('click', () => {
+  currentFilter = link.dataset.navFilter;
+  filterButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.filter === currentFilter));
+  renderProducts();
+}));

@@ -18,20 +18,21 @@
           <span>ShotoShop</span>
         </div>
         <nav class="main-nav" aria-label="Main navigation">
-          <a href="#new">New</a>
-          <a href="#men">Men</a>
-          <a href="#women">Women</a>
-          <a href="#accessories">Accessories</a>
-          <a href="#journal">Journal</a>
+          <a href="#shop" data-nav-filter="all">New</a>
+          <a href="#shop" data-nav-filter="men">Men</a>
+          <a href="#shop" data-nav-filter="women">Women</a>
+          <a href="#shop" data-nav-filter="accessories">Accessories</a>
+          <a href="#story">Journal</a>
         </nav>
         <div class="nav-actions">
-          <button class="icon-btn" aria-label="Search">⌕</button>
-          <button class="icon-btn" aria-label="Cart">
+          <button class="icon-btn" id="search-btn" aria-label="Search" aria-expanded="false">⌕</button>
+          <button class="icon-btn" id="cart-btn" aria-label="Open cart" aria-expanded="false">
             Cart
             <span class="cart-count" id="cart-count">0</span>
           </button>
         </div>
       </div>
+      <div class="search-bar container" id="search-bar" hidden><input id="search-input" type="search" placeholder="Search products…" aria-label="Search products"></div>
     </header>
 
     <main>
@@ -102,7 +103,7 @@
           <p>
             We design everyday products with premium comfort, durable materials, and a minimalist style that moves with you through work, training, and travel.
           </p>
-          <a class="button primary" href="#new">Explore more</a>
+          <a class="button primary" href="#shop">Explore more</a>
         </div>
         <div class="story-panel">
           <div class="mini-card">
@@ -119,17 +120,17 @@
       </section>
     </main>
 
-    <aside class="cart-panel" aria-label="Shopping cart summary">
+    <aside class="cart-panel" id="cart-panel" aria-label="Shopping cart summary" hidden>
       <div class="cart-head">
         <h3>Your bag</h3>
-        <button class="icon-btn small" aria-label="Close cart">×</button>
+        <button class="icon-btn small" id="close-cart" aria-label="Close cart">×</button>
       </div>
       <div id="cart-items" class="cart-items">
         <p class="empty-state">Your cart is empty.</p>
       </div>
       <div class="cart-summary">
         <div><span>Subtotal</span><strong id="subtotal">$0.00</strong></div>
-        <button class="button primary full" type="button">Checkout</button>
+        <button class="button primary full" id="checkout-btn" type="button">Checkout</button><p class="checkout-note" id="checkout-note" role="status"></p>
       </div>
     </aside>
 

@@ -729,3 +729,18 @@ dialog.quick-view .button{min-height:52px;font-size:16px}
  h1{font-size:2rem}
  .floating-cart{bottom:14px}
 }
+
+/* visual-v8: real-browser audit fixes */
+:root{--muted:#475569;--text:#17202b}
+body{color:#17202b}
+.floating-cart{box-sizing:border-box;width:min(92vw,430px);max-width:calc(100vw - 24px)}
+body:has(.cart-panel:not([hidden])) .floating-cart,body:has(dialog[open]) .floating-cart{display:none}
+.add-btn{background:#1d4ed8!important;color:#fff!important;font-weight:700}
+.topbar{background:rgba(255,255,255,.96)!important;color:#17202b}
+.topbar a,.brand,.nav-links a{color:#17202b!important}
+.cart-panel{background:#fff!important;color:#17202b!important;opacity:1}
+.cart-panel h3,.cart-panel h4,.cart-panel p,.cart-panel span{color:#17202b!important}
+.toast{z-index:200!important}
+.hero p,.stat-label,.trust-row,.filter{color:#334155!important}
+.filter.active{color:#fff!important}
+.badge,.new-badge{white-space:nowrap}

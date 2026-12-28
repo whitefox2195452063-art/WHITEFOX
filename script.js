@@ -96,7 +96,7 @@ function renderProducts() {
     .map(
       (product) => `
         <article class="product-item" data-category="${product.category}">
-          <div class="product-art" style="background: ${product.color};"></div>
+          <button class="product-art" data-view="${product.id}" style="background: ${product.color};" aria-label="View ${product.name}"></button>
           <div class="product-details">
             <div class="product-row">
               <h3 class="product-name">${product.name}</h3>
@@ -197,3 +197,19 @@ document.querySelectorAll('[data-nav-filter]').forEach(link => link.addEventList
   filterButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.filter === currentFilter));
   renderProducts();
 }));
+
+const quickView = document.querySelector('#quick-view');
+let quickViewId = null;
+productGrid.addEventListener('click', (e) => {
+  const view = e.target.closest('[data-view]'); if (!view) return;
+  const p = products.find(i => i.id === Number(view.dataset.view)); if (!p) return;
+  quickViewId = p.id;
+  document.querySelector('#qv-art').style.background = p.color;
+  document.querySelector('#qv-type').textContent = p.type;
+  document.querySelector('#qv-name').textContent = p.name;
+  document.querySelector('#qv-price').textContent = formatPrice(p.price);
+  quickView.showModal();
+});
+document.querySelector('#qv-close').addEventListener('click', () => quickView.close());
+document.querySelector('#qv-add').addEventListener('click', () => { if (quickViewId) addToCart(quickViewId); quickView.close(); });
+quickView.addEventListener('click', (e) => { if (e.target === quickView) quickView.close(); });

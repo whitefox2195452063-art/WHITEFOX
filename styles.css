@@ -658,3 +658,8 @@ img {
 .cart-panel[hidden]{display:none}.qty-btn,.remove-btn{background:none;border:1px solid var(--border);color:var(--text);border-radius:999px;padding:2px 8px;cursor:pointer}.remove-btn{border:none;color:var(--muted);text-decoration:underline}
 .checkout-note{color:var(--muted);font-size:.85rem;text-align:center}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.product-art{width:100%;border:none;cursor:pointer;padding:0}
+.quick-view{width:min(440px,calc(100% - 32px));border:1px solid var(--border);border-radius:24px;background:var(--panel-strong);color:var(--text);padding:22px}
+.quick-view::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
+.qv-art{height:260px;border-radius:18px;margin-bottom:18px}.qv-close{float:right}.qv-desc{color:var(--muted);line-height:1.7}

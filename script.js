@@ -306,3 +306,22 @@ const _al=applyLang;applyLang=function(){_al();const zh=document.documentElement
  const it=document.querySelector('#info h2');if(it)it.textContent=zh?'配送、退货与支持':'Shipping, returns & support';
  document.querySelectorAll('.product-type').forEach(el=>{const map={RUNNING:'跑步',TRAVEL:'旅行',TRAINING:'训练',EVERYDAY:'日常',ACCESSORIES:'配件'};if(zh&&map[el.textContent.trim()])el.textContent=map[el.textContent.trim()];});
 };applyLang();
+
+// lang-v10 prelaunch consistency
+const _al10=applyLang;applyLang=function(){_al10();const zh=document.documentElement.lang==='zh-CN';
+ const fc=document.querySelector('#fab-cart');if(fc&&fc.firstChild)fc.firstChild.textContent=zh?'🛒 购物车 ':'🛒 Cart ';
+ const sw=document.querySelector('.sort-wrap');if(sw&&sw.firstChild)sw.firstChild.textContent=zh?'排序 ':'Sort ';
+ const opts=document.querySelectorAll('#sort-select option');const ot=zh?['推荐','价格低到高','价格高到低','名称']:['Featured','Price ↑','Price ↓','Name'];opts.forEach((o,i)=>o.textContent=ot[i]);
+ const ps=document.querySelectorAll('#info > p');if(ps[0])ps[0].style.display=zh?'none':'';if(ps[1])ps[1].style.display=zh?'':'none';
+ const nl=document.querySelector('.newsletter');if(nl){nl.querySelector('h3').textContent=zh?'加入白狐俱乐部':'Join WhiteFox Club';nl.querySelector('p').textContent=zh?'用优惠码 WHITEFOX10 首单九折。':'10% off your first order with code WHITEFOX10.';nl.querySelector('button').textContent=zh?'加入':'Join';}
+ const cf=document.querySelector('#checkout-form');if(cf){cf.querySelector('h2').textContent=zh?'结账':'Checkout';
+  const labs=cf.querySelectorAll('label');const lt=zh?['姓名','邮箱','地址','优惠码（试试 WHITEFOX10）']:['Name','Email','Address','Promo code (try WHITEFOX10)'];
+  labs.forEach((l,i)=>{if(l.firstChild&&lt[i])l.firstChild.textContent=lt[i];});
+  const demo=[...cf.querySelectorAll('p')].find(p=>p.textContent.includes('Demo checkout')||p.textContent.includes('演示结账'));if(demo)demo.textContent=zh?'演示结账，不会扣款。':'Demo checkout — no payment is taken.';
+  const sub=cf.querySelector('button[type=submit]');if(sub)sub.textContent=zh?'提交演示订单':'Place demo order';
+  const can=document.querySelector('#checkout-cancel');if(can)can.textContent=zh?'取消':'Cancel';}
+};
+const _uc10=updateCart;updateCart=function(){_uc10();const n=cart.reduce((a,i)=>a+i.qty,0);const fco=document.querySelector('#fab-checkout');if(fco)fco.style.display=n?'':'none';
+ const zh=document.documentElement.lang==='zh-CN';const total=cart.reduce((sum,i)=>sum+i.price*i.qty,0);const sm=document.querySelector('#ship-msg');
+ if(sm)sm.textContent=total>=120?(zh?'🎉 已免运费':'🎉 Free shipping unlocked!'):(zh?'再买 '+formatPrice(120-total)+' 免运费':'Add '+formatPrice(120-total)+' more for free shipping');};
+applyLang();updateCart();

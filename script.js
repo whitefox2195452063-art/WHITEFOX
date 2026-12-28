@@ -269,7 +269,7 @@ applyLang();
 let wishlist=[]; try{wishlist=JSON.parse(safeStorage.getItem('shotoshop-wishlist')||'[]')}catch{wishlist=[]}
 function paintWishlist(){document.querySelectorAll('[data-wish]').forEach(b=>{const on=wishlist.includes(Number(b.dataset.wish));b.textContent=on?'♥':'♡';b.setAttribute('aria-pressed',String(on));});}
 const _render=renderProducts;
-renderProducts=function(){_render();document.querySelectorAll('.product-item').forEach((el,i)=>{const btn=el.querySelector('[data-view]');if(!btn)return;const w=document.createElement('button');w.className='wish-btn';w.dataset.wish=btn.dataset.view;w.type='button';w.setAttribute('aria-label','Save to wishlist');el.style.position='relative';el.appendChild(w);});paintWishlist();};
+renderProducts=function(){_render();document.querySelectorAll('.product-item').forEach((el,i)=>{const btn=el.querySelector('[data-view]');if(!btn)return;const w=document.createElement('button');w.className='wish-btn';w.dataset.wish=btn.dataset.view;w.type='button';w.setAttribute('aria-label','Save to wishlist');const bottom=el.querySelector('.product-bottom');if(bottom)bottom.insertBefore(w,bottom.querySelector('.add-btn'));else el.appendChild(w);});paintWishlist();if(typeof applyLang==='function')applyLang();};
 document.addEventListener('click',(e)=>{const b=e.target.closest('[data-wish]');if(!b)return;const id=Number(b.dataset.wish);wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];safeStorage.setItem('shotoshop-wishlist',JSON.stringify(wishlist));paintWishlist();});
 renderProducts();
 
@@ -287,3 +287,12 @@ const promo=document.createElement('label');promo.innerHTML='Promo code 优惠�
 document.querySelector('#checkout-form').insertBefore(promo,document.querySelector('#checkout-form').children[5]);
 promo.querySelector('input').addEventListener('input',(e)=>{const total=cart.reduce((sum,i)=>sum+i.price*i.qty,0);const off=e.target.value.trim().toUpperCase()==='WHITEFOX10';document.querySelector('#checkout-summary').textContent=cart.map(i=>i.name+' × '+i.qty).join(', ')+' — '+formatPrice(off?total*0.9:total)+(off?' (10% off 已打九折)':'');});
 const info=document.querySelector('#info');if(info){const form=document.createElement('form');form.className='newsletter';form.innerHTML='<h3>Join WhiteFox Club 加入白狐俱乐部</h3><p>10% off your first order with code WHITEFOX10. 用优惠码 WHITEFOX10 首单九折。</p><input required type="email" placeholder="you@example.com" aria-label="Email"><button class="button primary" type="submit">Join 加入</button>';form.addEventListener('submit',(e)=>{e.preventDefault();safeStorage.setItem('shotoshop-newsletter',form.querySelector('input').value);showToast('Welcome to WhiteFox Club 🦊 欢迎加入');form.reset();});info.appendChild(form);}
+
+// Floating cart + checkout (bottom right)
+const fab=document.createElement('div');fab.className='floating-cart';
+fab.innerHTML='<button type="button" id="fab-cart">🛒 购物车 <span id="fab-count">0</span></button><button type="button" id="fab-checkout">结账 Checkout</button>';
+document.body.appendChild(fab);
+function paintFab(){document.querySelector('#fab-count').textContent=cart.reduce((n,i)=>n+i.qty,0);}
+document.querySelector('#fab-cart').addEventListener('click',()=>setCartOpen(true));
+document.querySelector('#fab-checkout').addEventListener('click',()=>{if(!cart.length){setCartOpen(true);showToast('购物车是空的 Your cart is empty');return;}document.querySelector('#checkout-btn').click();});
+const _uc2=updateCart;updateCart=function(){_uc2();paintFab();};updateCart();

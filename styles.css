@@ -663,3 +663,5 @@ img {
 .quick-view{width:min(440px,calc(100% - 32px));border:1px solid var(--border);border-radius:24px;background:var(--panel-strong);color:var(--text);padding:22px}
 .quick-view::backdrop{background:rgba(0,0,0,.6);backdrop-filter:blur(4px)}
 .qv-art{height:260px;border-radius:18px;margin-bottom:18px}.qv-close{float:right}.qv-desc{color:var(--muted);line-height:1.7}
+
+.brand-logo{width:32px;height:32px;border-radius:8px;background:none}

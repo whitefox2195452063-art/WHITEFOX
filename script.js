@@ -184,7 +184,18 @@ cartItems.addEventListener('click', (e) => {
   saveCart(); updateCart();
 });
 document.querySelector('#checkout-btn').addEventListener('click', () => {
-  document.querySelector('#checkout-note').textContent = cart.length ? 'Demo storefront — checkout is not connected yet.' : 'Your cart is empty.';
+  if (!cart.length) { document.querySelector('#checkout-note').textContent = 'Your cart is empty.'; return; }
+  const total = cart.reduce((sum,i)=>sum+i.price*i.qty,0);
+  document.querySelector('#checkout-summary').textContent = cart.map(i=>`${i.name} × ${i.qty}`).join(', ') + ' — ' + formatPrice(total);
+  document.querySelector('#checkout-dialog').showModal();
+});
+document.querySelector('#checkout-cancel').addEventListener('click',()=>document.querySelector('#checkout-dialog').close());
+document.querySelector('#checkout-form').addEventListener('submit',(e)=>{
+  e.preventDefault();
+  const order='WF-'+Date.now().toString(36).toUpperCase();
+  cart=[]; saveCart(); updateCart();
+  document.querySelector('#checkout-dialog').close();
+  document.querySelector('#checkout-note').textContent='Order '+order+' placed (demo). Thank you! 订单已提交（演示），谢谢！';
 });
 document.querySelector('#search-btn').addEventListener('click', (e) => {
   searchBar.hidden = !searchBar.hidden;
@@ -248,3 +259,11 @@ document.querySelector('#lang-btn').addEventListener('click', () => {
   renderProducts(); updateCart(); applyLang();
 });
 applyLang();
+
+// Wishlist hearts
+let wishlist=[]; try{wishlist=JSON.parse(localStorage.getItem('shotoshop-wishlist')||'[]')}catch{wishlist=[]}
+function paintWishlist(){document.querySelectorAll('[data-wish]').forEach(b=>{const on=wishlist.includes(Number(b.dataset.wish));b.textContent=on?'♥':'♡';b.setAttribute('aria-pressed',String(on));});}
+const _render=renderProducts;
+renderProducts=function(){_render();document.querySelectorAll('.product-item').forEach((el,i)=>{const btn=el.querySelector('[data-view]');if(!btn)return;const w=document.createElement('button');w.className='wish-btn';w.dataset.wish=btn.dataset.view;w.type='button';w.setAttribute('aria-label','Save to wishlist');el.style.position='relative';el.appendChild(w);});paintWishlist();};
+document.addEventListener('click',(e)=>{const b=e.target.closest('[data-wish]');if(!b)return;const id=Number(b.dataset.wish);wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];localStorage.setItem('shotoshop-wishlist',JSON.stringify(wishlist));paintWishlist();});
+renderProducts();

@@ -296,3 +296,6 @@ function paintFab(){document.querySelector('#fab-count').textContent=cart.reduce
 document.querySelector('#fab-cart').addEventListener('click',()=>setCartOpen(true));
 document.querySelector('#fab-checkout').addEventListener('click',()=>{if(!cart.length){setCartOpen(true);showToast('购物车是空的 Your cart is empty');return;}document.querySelector('#checkout-btn').click();});
 const _uc2=updateCart;updateCart=function(){_uc2();paintFab();};updateCart();
+
+document.querySelector('#checkout-close').addEventListener('click',()=>{const d=document.querySelector('#checkout-dialog');d.close?d.close():d.removeAttribute('open');});
+document.querySelector('#checkout-dialog').addEventListener('click',(e)=>{if(e.target.id==='checkout-dialog'){const d=e.target;d.close?d.close():d.removeAttribute('open');}});

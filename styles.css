@@ -714,3 +714,18 @@ dialog{z-index:100}
 #fab-checkout{background:#2563eb;color:#fff}
 .toast{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%) scale(.96);opacity:0;visibility:hidden;pointer-events:none;background:#17202b;font-size:17px;padding:16px 24px;z-index:120;transition:opacity .2s,transform .2s,visibility .2s}
 .toast.show{transform:translate(-50%,-50%) scale(1);opacity:1;visibility:visible}
+
+/* adapt-v7 */
+dialog.quick-view{background:#fff;color:#17202b;max-height:92dvh;overflow:auto;width:min(440px,calc(100vw - 24px));box-sizing:border-box}
+dialog.quick-view input{width:100%;box-sizing:border-box;padding:13px;border:1px solid #94a3b8;border-radius:12px;font-size:16px;color:#17202b;background:#fff;margin-top:6px}
+dialog.quick-view label{color:#17202b;font-weight:600}
+dialog.quick-view .button{min-height:52px;font-size:16px}
+#checkout-form{min-width:0!important}
+@media (max-width:640px){
+ .nav{flex-wrap:wrap;gap:8px}
+ .nav-links{order:3;width:100%;overflow-x:auto;display:flex;gap:16px;padding-bottom:6px}
+ .cart-panel{left:10px;right:10px;bottom:92px;width:auto;max-height:70dvh;overflow:auto}
+ .product-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+ h1{font-size:2rem}
+ .floating-cart{bottom:14px}
+}

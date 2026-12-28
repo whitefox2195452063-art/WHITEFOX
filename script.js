@@ -302,7 +302,6 @@ document.querySelector('#checkout-dialog').addEventListener('click',(e)=>{if(e.t
 
 // lang-v9 consistency
 const _al=applyLang;applyLang=function(){_al();const zh=document.documentElement.lang==='zh-CN';
- const cb=document.querySelector('#cart-btn');if(cb){const n=document.querySelector('#cart-count')?.textContent||'0';cb.innerHTML=(zh?'购物车':'Cart')+' <span id="cart-count">'+n+'</span>';}
  const fc=document.querySelector('#fab-checkout');if(fc)fc.textContent=zh?'结账':'Checkout';
  const it=document.querySelector('#info h2');if(it)it.textContent=zh?'配送、退货与支持':'Shipping, returns & support';
  document.querySelectorAll('.product-type').forEach(el=>{const map={RUNNING:'跑步',TRAVEL:'旅行',TRAINING:'训练',EVERYDAY:'日常',ACCESSORIES:'配件'};if(zh&&map[el.textContent.trim()])el.textContent=map[el.textContent.trim()];});

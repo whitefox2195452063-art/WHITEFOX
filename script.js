@@ -399,3 +399,20 @@ searchInput.addEventListener('input',()=>{
  for(const k in alias){if(raw.includes(k)){searchTerm=alias[k];renderProducts();break;}}
 });
 renderProducts();applyLang();updateCart();
+
+// cardfix-v13: keep current filter across language switches (and reloads)
+const _render13=renderProducts;
+renderProducts=function(){_render13();try{safeStorage.setItem('shotoshop-filter',currentFilter);}catch(e){}};
+let _filterBeforeLang=null;
+document.querySelector('#lang-btn').addEventListener('click',()=>{_filterBeforeLang=currentFilter;},true);
+document.querySelector('#lang-btn').addEventListener('click',()=>{
+ if(_filterBeforeLang&&currentFilter!==_filterBeforeLang)currentFilter=_filterBeforeLang;
+ filterButtons.forEach(btn=>btn.classList.toggle('active',btn.dataset.filter===currentFilter));
+ renderProducts();applyLang();updateCart();
+});
+(function(){try{const f=safeStorage.getItem('shotoshop-filter');
+ if(f&&[...filterButtons].some(b=>b.dataset.filter===f)&&f!==currentFilter){
+  currentFilter=f;
+  filterButtons.forEach(btn=>btn.classList.toggle('active',btn.dataset.filter===f));
+  renderProducts();applyLang();updateCart();
+ }}catch(e){}})();

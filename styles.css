@@ -771,3 +771,19 @@ body{padding-bottom:118px}
 .product-item.lantern-item .product-bottom span{color:#991b1b;font-weight:700}
 .product-item.lantern-item .add-btn{background:#b91c1c!important}
 @media (max-width:640px){.lantern-copy{padding:30px 22px}.lantern-copy h2{font-size:1.65rem}.lantern-banner{margin-top:20px}}
+
+/* cardfix-v13: card bottom row must never overflow/clip on narrow screens.
+   Two-row layout: tag on its own line, wishlist + Add on the next line. */
+.product-item{display:flex;flex-direction:column}
+.product-details{flex:1;display:flex;flex-direction:column;min-width:0}
+.product-row{flex-wrap:wrap;row-gap:2px}
+.product-name{min-width:0;overflow-wrap:break-word}
+.price-tag{white-space:nowrap;flex-shrink:0}
+.product-bottom{flex-wrap:wrap;row-gap:8px;column-gap:10px;margin-top:auto;padding-top:14px}
+.product-bottom>span{flex:1 1 100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:keep-all;font-size:.92rem}
+.product-bottom .wish-btn{flex-shrink:0}
+.product-bottom .add-btn{flex-shrink:0;white-space:nowrap;word-break:keep-all;min-width:76px;margin-left:auto}
+@media (max-width:640px){
+ .product-details{padding:14px 12px 16px}
+ .product-bottom .add-btn{padding:10px 16px}
+}

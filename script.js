@@ -416,3 +416,5 @@ document.querySelector('#lang-btn').addEventListener('click',()=>{
   filterButtons.forEach(btn=>btn.classList.toggle('active',btn.dataset.filter===f));
   renderProducts();applyLang();updateCart();
  }}catch(e){}})();
+
+// cardfix-v14: cache-busted assets; grid minmax(0,1fr) card overflow fix

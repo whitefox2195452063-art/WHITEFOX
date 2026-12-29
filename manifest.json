@@ -1,0 +1,13 @@
+{
+  "name": "ShotoShop",
+  "short_name": "ShotoShop",
+  "description": "ShotoShop by WhiteFox — built in public with AI. Ice-blue essentials and the Lantern Collection.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8fa",
+  "theme_color": "#17202b",
+  "icons": [
+    { "src": "./logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

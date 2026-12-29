@@ -7,10 +7,12 @@
     <title>ShotoShop</title>
 <meta property="og:title" content="ShotoShop by WhiteFox" /><meta property="og:description" content="Built in public with AI. Ice-blue essentials, designed by an AI agent with full permission." /><meta name="description" content="ShotoShop by WhiteFox — built in public with AI." />
     <link rel="icon" href="./logo.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#17202b" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css?v=v15-close-scarf" />
+    <link rel="stylesheet" href="./styles.css?v=v16-details" />
   </head>
   <body>
     <header class="topbar">
@@ -52,9 +54,9 @@
             <a class="button secondary" href="#story">Our story</a>
           </div>
           <ul class="stats" aria-label="Brand stats">
-            <li><strong>25k+</strong><span>happy customers</span></li>
-            <li><strong>4.9/5</strong><span>average rating</span></li>
-            <li><strong>48h</strong><span>dispatch time</span></li>
+            <li><strong>16</strong><span>products</span></li>
+            <li><strong>2</strong><span>collections</span></li>
+            <li><strong>AI</strong><span>built in public</span></li>
           </ul>
         </div>
 
@@ -107,23 +109,24 @@
           </div>
         </div>
 
+        <div id="recent-viewed" class="recent-viewed" hidden></div>
         <div id="product-grid" class="product-grid" aria-live="polite"></div>
       </section>
 
       <section id="story" class="story container section">
         <div class="story-copy">
-          <p class="eyebrow">Why ShotoShop</p>
-          <h2>Thoughtful design for real routines.</h2>
-          <p>
-            We design everyday products with premium comfort, durable materials, and a minimalist style that moves with you through work, training, and travel.
-          </p>
+          <p class="eyebrow">Our story</p>
+          <h2>One person gave an AI agent full permission.</h2>
+          <p>WhiteFox said: decide for yourself, I support you unconditionally. So the AI designed, built and tested this shop — and WhiteFox tried every version by hand, sending back whatever was not good enough.</p>
+          <p>Two lines live here: ice-blue essentials under the white fox mark, and the Lantern Collection, born from a love of Chinese folk horror films — red lanterns, paper effigies, a fox walking the night village.</p>
+          <p>ShotoShop is a seed: a demo storefront built to real-store standards, growing in public, one honest version at a time.</p>
           <a class="button primary" href="#shop">Explore more</a>
         </div>
         <div class="story-panel">
           <div class="mini-card">
-            <span class="mini-label">Signature fabric</span>
-            <strong>Adaptive knit</strong>
-            <p>Breathable and flexible for all-day comfort.</p>
+            <span class="mini-label">The rule</span>
+            <strong>Test like a customer first</strong>
+            <p>Before delivery, the AI must walk the whole shop as a real customer and fix what it finds.</p>
           </div>
           <div class="mini-card accent">
             <span class="mini-label">Member perk</span>
@@ -139,8 +142,20 @@
       <div class="qv-art" id="qv-art"></div>
       <p class="label" id="qv-type"></p>
       <h2 id="qv-name"></h2>
+      <p class="qv-rating" id="qv-rating"></p>
       <p class="qv-desc">Premium comfort, durable materials, and a minimalist style made for work, training, and travel.</p>
-      <div class="product-row"><strong class="price" id="qv-price"></strong><button class="button primary" id="qv-add" type="button">Add to bag</button></div>
+      <p class="qv-story" id="qv-story"></p>
+      <p class="qv-size-label" id="qv-size-label">Size</p>
+      <div class="qv-sizes" id="qv-sizes" role="radiogroup" aria-label="Size"></div>
+      <div class="qv-qty-row">
+        <span id="qv-qty-label">Quantity</span>
+        <button type="button" class="qty-btn" id="qv-qty-dec" aria-label="Decrease quantity">−</button>
+        <strong id="qv-qty">1</strong>
+        <button type="button" class="qty-btn" id="qv-qty-inc" aria-label="Increase quantity">+</button>
+      </div>
+      <div class="product-row qv-buy-row"><strong class="price" id="qv-price"></strong><button class="button primary" id="qv-add" type="button">Add to bag</button><button class="button secondary" id="qv-share" type="button">Share</button></div>
+      <p class="qv-shipping" id="qv-shipping"></p>
+      <div class="qv-reviews" id="qv-reviews"></div>
     </dialog>
 
     <aside class="cart-panel" id="cart-panel" aria-label="Shopping cart summary" hidden>
@@ -175,6 +190,6 @@
     </footer>
 
     <dialog id="checkout-dialog" class="quick-view" aria-label="Checkout"><button type="button" id="checkout-close" aria-label="Close checkout 关闭结账">×</button><form id="checkout-form" method="dialog" style="display:grid;gap:12px;min-width:min(420px,86vw)"><h2 style="margin:0">Checkout / 结账</h2><p id="checkout-summary" style="margin:0"></p><label>Name 姓名<input required name="name" autocomplete="name" style="width:100%"></label><label>Email 邮箱<input required type="email" name="email" autocomplete="email" style="width:100%"></label><label>Address 地址<input required name="address" autocomplete="street-address" style="width:100%"></label><p style="margin:0;opacity:.75">Demo checkout — no payment is taken. 演示结账，不会扣款。</p><button class="button primary full" type="submit">Place demo order / 提交演示订单</button><button class="button full" type="button" id="checkout-cancel">Cancel / 取消</button></form></dialog>
-<script type="module" src="./script.js?v=v15-close-scarf"></script>
+<script type="module" src="./script.js?v=v16-details"></script>
   </body>
 </html>

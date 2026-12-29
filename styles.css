@@ -818,3 +818,32 @@ body{padding-bottom:118px}
 #checkout-close{position:absolute;top:10px;right:12px;z-index:5}
 #qv-close:hover,#close-cart:hover,#checkout-close:hover{background:#b91c1c}
 #qv-close:focus-visible,#close-cart:focus-visible,#checkout-close:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}
+
+/* v16-details: product detail, sizes, story, recently viewed */
+#quick-view{width:min(560px,94vw);max-height:92dvh;overflow-y:auto;border-radius:20px;padding:0 22px 24px;box-sizing:border-box}
+#quick-view .qv-art{height:280px;border-radius:0 0 16px 16px;margin:0 -22px 14px;background-size:cover;background-position:center}
+.qv-rating{color:#b45309;font-weight:700;margin:4px 0}
+.qv-story{color:#475569;font-style:italic}
+.qv-size-label{font-weight:700;margin:16px 0 8px}
+.qv-sizes{display:flex;flex-wrap:wrap;gap:8px}
+.size-btn{min-width:52px;min-height:44px;padding:10px 14px;border:2px solid #cbd5e1;border-radius:12px;background:#fff;color:#17202b;font-weight:700;cursor:pointer}
+.size-btn.selected{background:#17202b;color:#fff;border-color:#17202b}
+.qv-qty-row{display:flex;align-items:center;gap:12px;margin:16px 0;font-weight:700}
+.qv-qty-row .qty-btn{width:40px;height:40px;font-size:20px}
+.qv-buy-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.qv-buy-row #qv-add{flex:1;min-height:48px}
+.qv-buy-row #qv-share{min-height:48px}
+.qv-shipping{color:#475569;font-size:.92rem}
+.qv-reviews{border-top:1px solid #e2e8f0;margin-top:16px;padding-top:12px}
+.qv-review{margin:10px 0}
+.qv-review p{margin:2px 0;color:#334155}
+.qv-review-stars{color:#b45309}
+.qv-demo-note{color:#94a3b8;font-size:.82rem}
+.cart-size{color:#475569;margin:2px 0;font-size:.92rem}
+.recent-viewed{margin:8px 0 4px}
+.recent-viewed h3{margin:8px 0}
+.recent-row{display:flex;gap:12px;overflow-x:auto;padding-bottom:8px}
+.recent-card{flex:0 0 auto;width:128px;display:grid;gap:6px;text-align:left;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:10px;cursor:pointer;color:#17202b}
+.recent-thumb{display:block;height:72px;border-radius:10px;background-size:cover;background-position:center}
+.story-copy p{line-height:1.65}
+@media (max-width:640px){#quick-view .qv-art{height:220px}.size-btn{min-width:48px}}

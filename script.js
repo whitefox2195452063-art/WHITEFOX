@@ -325,3 +325,21 @@ const _uc10=updateCart;updateCart=function(){_uc10();const n=cart.reduce((a,i)=>
  const zh=document.documentElement.lang==='zh-CN';const total=cart.reduce((sum,i)=>sum+i.price*i.qty,0);const sm=document.querySelector('#ship-msg');
  if(sm)sm.textContent=total>=120?(zh?'🎉 已免运费':'🎉 Free shipping unlocked!'):(zh?'再买 '+formatPrice(120-total)+' 免运费':'Add '+formatPrice(120-total)+' more for free shipping');};
 applyLang();updateCart();
+
+// lang-v11 trial-run fixes (2026-12-29 audit)
+Object.assign(zhMap,{Running:'跑步',Training:'训练',Travel:'旅行',Essentials:'日常用品',Layering:'叠穿',Everyday:'日常'});
+const _al11=applyLang;applyLang=function(){_al11();const zh=document.documentElement.lang==='zh-CN';
+ const cb=document.querySelector('#cart-btn');if(cb&&cb.firstChild)cb.firstChild.textContent=zh?'购物车 ':'Cart ';
+ document.querySelectorAll('.product-type').forEach(el=>{const t=el.dataset.enText||el.textContent.trim();if(zhMap[t]){el.dataset.enText=t;el.textContent=zh?zhMap[t]:t;}});
+ const es=document.querySelector('#cart-items .empty-state');if(es)es.textContent=zh?'购物车是空的。':'Your cart is empty.';
+};
+const _uc11=updateCart;updateCart=function(){_uc11();const zh=document.documentElement.lang==='zh-CN';
+ const es=document.querySelector('#cart-items .empty-state');if(es)es.textContent=zh?'购物车是空的。':'Your cart is empty.';
+ const co=document.querySelector('#checkout-btn');if(co)co.style.display=cart.length?'':'none';
+};
+const _toast11=showToast;showToast=function(msg){const zh=document.documentElement.lang==='zh-CN';
+ if(msg.includes('added to bag'))msg=zh?msg.split(' added to bag')[0]+' 已加入购物袋 ✓':msg.split(' ✓')[0]+' ✓';
+ else if(msg.includes('Wishlist updated'))msg=zh?'收藏已更新 ♥':'Wishlist updated ♥';
+ else if(msg.includes('Your cart is empty'))msg=zh?'购物车是空的':'Your cart is empty';
+ _toast11(msg);};
+applyLang();updateCart();

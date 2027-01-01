@@ -209,7 +209,7 @@ document.querySelector('#checkout-btn').addEventListener('click', () => {
 document.querySelector('#checkout-cancel').addEventListener('click',()=>(()=>{const d=document.querySelector('#checkout-dialog');d.close?d.close():d.removeAttribute('open')})());
 document.querySelector('#checkout-form').addEventListener('submit',(e)=>{
   e.preventDefault();
-  const order='WF-'+Date.now().toString(36).toUpperCase();
+  const order=safeStorage.getItem('shotoshop-last-order')||('WF-'+Date.now().toString(36).toUpperCase());
   cart=[]; saveCart(); updateCart();
   (()=>{const d=document.querySelector('#checkout-dialog');d.close?d.close():d.removeAttribute('open')})();
   document.querySelector('#checkout-note').textContent='Order '+order+' placed (demo). Thank you! 订单已提交（演示），谢谢！';
@@ -548,3 +548,37 @@ const _uc16=updateCart;updateCart=function(){_uc16();
 const _al16=applyLang;applyLang=function(){_al16();paintRecent();
  if(quickViewId&&quickView.open){const p=products.find(i=>i.id===quickViewId);if(p)paintDetail(p);}};
 renderProducts();applyLang();updateCart();paintRecent();openFromHash();
+
+// v17 services: order lookup, size guide, wishlist view
+(function(){
+  function orders(){try{return JSON.parse(safeStorage.getItem('shotoshop-orders')||'[]')}catch{return[]}}
+  const form=document.querySelector('#checkout-form');
+  if(form)form.addEventListener('submit',()=>{
+    if(!cart.length)return;
+    const total=cart.reduce((s,i)=>s+i.price*i.qty,0);
+    const rec={id:'WF-'+Date.now().toString(36).toUpperCase(),at:new Date().toISOString(),items:cart.map(i=>({name:i.name,size:i.size||'',qty:i.qty,price:i.price})),total,status:'Demo order confirmed / 演示订单已确认'};
+    const all=orders();all.unshift(rec);safeStorage.setItem('shotoshop-orders',JSON.stringify(all.slice(0,20)));
+    safeStorage.setItem('shotoshop-last-order',rec.id);
+  },true);
+  const lookup=document.querySelector('#order-lookup-form');
+  if(lookup)lookup.addEventListener('submit',(e)=>{
+    e.preventDefault();
+    const q=document.querySelector('#order-lookup-input').value.trim().toUpperCase();
+    const box=document.querySelector('#order-lookup-result');
+    const rec=orders().find(o=>o.id===q);
+    if(!q){box.textContent='Enter an order number. 请输入订单号。';return;}
+    if(!rec){box.textContent='Order not found on this device. 本机没有找到该订单（演示订单只保存在下单设备）。';return;}
+    box.innerHTML='<strong>'+rec.id+'</strong><br>'+rec.status+'<br>'+rec.items.map(i=>i.name+' ('+i.size+') × '+i.qty).join('<br>')+'<br>Total 总计：'+formatPrice(rec.total);
+  });
+  const sg=document.querySelector('#size-guide');
+  document.querySelector('#size-guide-open')?.addEventListener('click',()=>{sg.showModal?sg.showModal():sg.setAttribute('open','')});
+  document.querySelector('#size-guide-close')?.addEventListener('click',()=>{sg.close?sg.close():sg.removeAttribute('open')});
+  sg?.addEventListener('click',(e)=>{if(e.target===sg){sg.close?sg.close():sg.removeAttribute('open')}});
+  function paintWishlistView(){
+    const box=document.querySelector('#wishlist-view');if(!box)return;
+    const items=(typeof wishlist!=='undefined'?wishlist:[]).map(id=>products.find(p=>p.id===id)).filter(Boolean);
+    box.innerHTML=items.length?items.map(p=>'<div class="wishlist-row"><span>'+p.name+' · '+formatPrice(p.price)+'</span><button class="add-btn" data-id="'+p.id+'" type="button">Add</button></div>').join(''):'<p>Nothing saved yet. 还没有收藏。</p>';
+  }
+  document.addEventListener('click',(e)=>{if(e.target.closest('[data-wish]'))setTimeout(paintWishlistView,0);});
+  paintWishlistView();
+})();

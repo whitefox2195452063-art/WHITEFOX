@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./styles.css?v=v16-details" />
+    <link rel="stylesheet" href="./styles.css?v=v17-services" />
   </head>
   <body>
     <header class="topbar">
@@ -135,6 +135,47 @@
           </div>
         </div>
       </section>
+
+    <section id="services" class="container section services">
+      <p class="eyebrow">Customer care / 顾客服务</p>
+      <h2>Orders, sizes &amp; help / 订单、尺码与帮助</h2>
+      <div class="service-grid">
+        <div class="service-card">
+          <h3>Track demo order / 查询演示订单</h3>
+          <p>Enter the WF- order number from checkout. 输入结账时得到的 WF- 订单号。</p>
+          <form id="order-lookup-form"><input id="order-lookup-input" placeholder="WF-XXXXXX" aria-label="Order number 订单号"><button class="button primary" type="submit">Track 查询</button></form>
+          <div id="order-lookup-result" role="status"></div>
+        </div>
+        <div class="service-card">
+          <h3>Size guide / 尺码指南</h3>
+          <p>Apparel and shoe sizes before you buy. 下单前先看服装与鞋码对照。</p>
+          <button class="button secondary" id="size-guide-open" type="button">Open size guide 打开尺码指南</button>
+        </div>
+        <div class="service-card">
+          <h3>Wishlist / 我的心愿单</h3>
+          <p>Saved with the heart on each product. 点商品上的爱心收藏，这里集中查看。</p>
+          <div id="wishlist-view"></div>
+        </div>
+      </div>
+      <div class="faq">
+        <h3>FAQ / 常见问题</h3>
+        <details><summary>Is this a real store? 这是真店吗？</summary><p>ShotoShop is a demo storefront built to real-store standards. Checkout takes no payment. ShotoShop 是按真店标准做的演示店，结账不会扣款。</p></details>
+        <details><summary>Shipping &amp; returns 配送与退货</summary><p>Free shipping over $120, returns within 30 days (demo policy). 满 $120 免运费，30 天内可退（演示政策）。</p></details>
+        <details><summary>How do sizes work? 尺码怎么选？</summary><p>Open the size guide above; apparel defaults to M, shoes to US 9. 打开上方尺码指南；服装默认 M，鞋默认 US 9。</p></details>
+        <details><summary>Promo code 优惠码</summary><p>Try WHITEFOX10 for 10% off in demo checkout. 演示结账可用 WHITEFOX10 打九折。</p></details>
+      </div>
+    </section>
+    <dialog id="size-guide" class="quick-view" aria-label="Size guide 尺码指南">
+      <button class="icon-btn small qv-close" id="size-guide-close" aria-label="Close size guide 关闭尺码指南">×</button>
+      <h2>Size guide / 尺码指南</h2>
+      <h3>Apparel 服装</h3>
+      <table class="size-table"><tr><th>Size</th><th>Chest 胸围 cm</th><th>Waist 腰围 cm</th></tr>
+      <tr><td>XS</td><td>82–86</td><td>66–70</td></tr><tr><td>S</td><td>87–91</td><td>71–75</td></tr><tr><td>M</td><td>92–96</td><td>76–80</td></tr><tr><td>L</td><td>97–101</td><td>81–85</td></tr><tr><td>XL</td><td>102–106</td><td>86–90</td></tr></table>
+      <h3>Shoes 鞋码</h3>
+      <table class="size-table"><tr><th>US</th><th>EU</th><th>Foot 脚长 cm</th></tr>
+      <tr><td>7</td><td>40</td><td>25.0</td></tr><tr><td>8</td><td>41</td><td>25.7</td></tr><tr><td>9</td><td>42.5</td><td>26.5</td></tr><tr><td>10</td><td>44</td><td>27.1</td></tr><tr><td>11</td><td>45</td><td>27.8</td></tr><tr><td>12</td><td>46</td><td>28.5</td></tr></table>
+      <p>Socks: S 35–38, M 39–42, L 43–46. 袜子：S 35–38，M 39–42，L 43–46。</p>
+    </dialog>
     <section id="info" style="padding:48px 24px;max-width:900px;margin:auto"><h2>Shipping, returns &amp; support</h2><p>Free shipping on orders over $120. Easy returns within 30 days. Questions? Find us on <a href="https://x.com/Liuqi3jzr" target="_blank" rel="noreferrer">X @Liuqi3jzr</a>.</p><p>配送：满 $120 免运费。退货：30 天内可退。支持：在 X 上联系 @Liuqi3jzr。</p></section>
 </main>
     <dialog id="quick-view" class="quick-view" aria-label="Product details">
@@ -190,6 +231,6 @@
     </footer>
 
     <dialog id="checkout-dialog" class="quick-view" aria-label="Checkout"><button type="button" id="checkout-close" aria-label="Close checkout 关闭结账">×</button><form id="checkout-form" method="dialog" style="display:grid;gap:12px;min-width:min(420px,86vw)"><h2 style="margin:0">Checkout / 结账</h2><p id="checkout-summary" style="margin:0"></p><label>Name 姓名<input required name="name" autocomplete="name" style="width:100%"></label><label>Email 邮箱<input required type="email" name="email" autocomplete="email" style="width:100%"></label><label>Address 地址<input required name="address" autocomplete="street-address" style="width:100%"></label><p style="margin:0;opacity:.75">Demo checkout — no payment is taken. 演示结账，不会扣款。</p><button class="button primary full" type="submit">Place demo order / 提交演示订单</button><button class="button full" type="button" id="checkout-cancel">Cancel / 取消</button></form></dialog>
-<script type="module" src="./script.js?v=v16-details"></script>
+<script type="module" src="./script.js?v=v17-services"></script>
   </body>
 </html>

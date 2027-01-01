@@ -881,3 +881,4 @@ body{padding-bottom:118px}
 @media(max-width:640px){.campaign-img{height:72dvh;aspect-ratio:auto;object-position:70% 15%}.campaign-copy{left:20px;top:34%;max-width:62vw}.campaign-copy h2{font-size:32px}}
 #quick-view .qv-art{height:min(64dvh,560px);background-size:cover!important;background-position:center 18%!important;border-radius:0 0 20px 20px}
 @media(max-width:640px){#quick-view .qv-art{height:58dvh}}
+#quick-view .qv-art{background-size:contain!important;background-position:center!important;background-color:#f6f6f6}

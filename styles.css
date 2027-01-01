@@ -815,7 +815,7 @@ body{padding-bottom:118px}
   opacity:1;
 }
 #qv-close{position:absolute;top:12px;right:12px;z-index:5;float:none}
-#size-guide{position:relative}#size-guide-close{position:absolute;top:12px;right:12px;z-index:5;float:none}
+#size-guide{margin:auto}#size-guide-close{position:absolute;top:12px;right:12px;z-index:5;float:none}
 #checkout-close{position:absolute;top:10px;right:12px;z-index:5}
 #qv-close:hover,#close-cart:hover,#checkout-close:hover,#size-guide-close:hover{background:#b91c1c}
 #qv-close:focus-visible,#close-cart:focus-visible,#checkout-close:focus-visible,#size-guide-close:focus-visible{outline:3px solid #38bdf8;outline-offset:2px}

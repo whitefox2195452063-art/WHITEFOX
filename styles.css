@@ -868,3 +868,7 @@ body{padding-bottom:118px}
 .size-guide-btn{display:inline-flex;align-items:center;gap:8px;background:#17202b;color:#fff;border:2px solid #17202b;border-radius:999px;padding:13px 22px;font-weight:800;font-size:16px;box-shadow:0 4px 14px rgba(23,32,43,.25);cursor:pointer;min-height:48px}
 .size-guide-btn:hover{background:#b91c1c;border-color:#b91c1c}
 .size-guide-btn:active{transform:scale(.98)}
+
+.model-hero{background:#fff;text-align:center;padding:18px 16px 8px}
+.model-hero img{max-height:72dvh;width:auto;max-width:100%;object-fit:contain;display:block;margin:0 auto}
+.model-hero p{color:#344054;font-weight:700;margin:10px 0 4px}

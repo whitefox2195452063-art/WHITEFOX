@@ -874,8 +874,8 @@ body{padding-bottom:118px}
 .model-hero p{color:#344054;font-weight:700;margin:10px 0 4px}
 
 .campaign{position:relative;background:#eceee9;overflow:hidden}
-.campaign-img{display:block;width:100%;height:min(86dvh,760px);object-fit:cover;object-position:72% center}
+.campaign-img{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:86dvh;object-fit:cover;object-position:72% 18%}
 .campaign-copy{position:absolute;left:max(24px,6vw);top:50%;transform:translateY(-50%);max-width:420px;color:#17202b}
 .campaign-copy h2{font-size:clamp(34px,5.2vw,64px);line-height:1.04;letter-spacing:-.02em;margin:10px 0 14px;font-weight:800}
 .campaign-copy p{font-size:17px;color:#344054}
-@media(max-width:640px){.campaign-img{height:72dvh;object-position:68% center}.campaign-copy{left:20px;top:34%;max-width:62vw}.campaign-copy h2{font-size:32px}}
+@media(max-width:640px){.campaign-img{height:72dvh;aspect-ratio:auto;object-position:70% 15%}.campaign-copy{left:20px;top:34%;max-width:62vw}.campaign-copy h2{font-size:32px}}

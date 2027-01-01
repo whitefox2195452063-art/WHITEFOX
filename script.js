@@ -571,9 +571,9 @@ renderProducts();applyLang();updateCart();paintRecent();openFromHash();
     box.innerHTML='<strong>'+rec.id+'</strong><br>'+rec.status+'<br>'+rec.items.map(i=>i.name+' ('+i.size+') × '+i.qty).join('<br>')+'<br>Total 总计：'+formatPrice(rec.total);
   });
   const sg=document.querySelector('#size-guide');
-  let sgScroll=0;document.querySelector('#size-guide-open')?.addEventListener('click',()=>{sgScroll=window.scrollY;sg.showModal?sg.showModal():sg.setAttribute('open','')});
-  document.querySelector('#size-guide-close')?.addEventListener('click',()=>{sg.close?sg.close():sg.removeAttribute('open');window.scrollTo(0,sgScroll);document.querySelector('#size-guide-open')?.focus({preventScroll:true});});
-  sg?.addEventListener('click',(e)=>{if(e.target===sg){sg.close?sg.close():sg.removeAttribute('open');window.scrollTo(0,sgScroll);}});
+  let sgScroll=0;function sgClose(){sg.close?sg.close():sg.removeAttribute('open');document.body.style.overflow='';window.scrollTo({top:sgScroll,left:0,behavior:'instant'});}document.querySelector('#size-guide-open')?.addEventListener('click',(e)=>{sgScroll=window.scrollY;e.currentTarget.blur();document.body.style.overflow='hidden';sg.showModal?sg.showModal():sg.setAttribute('open','');window.scrollTo({top:sgScroll,left:0,behavior:'instant'});});
+  document.querySelector('#size-guide-close')?.addEventListener('click',sgClose);
+  sg?.addEventListener('click',(e)=>{if(e.target===sg)sgClose();});sg?.addEventListener('cancel',()=>{document.body.style.overflow='';window.scrollTo({top:sgScroll,left:0,behavior:'instant'});});
   function paintWishlistView(){
     const box=document.querySelector('#wishlist-view');if(!box)return;
     const items=(typeof wishlist!=='undefined'?wishlist:[]).map(id=>products.find(p=>p.id===id)).filter(Boolean);
